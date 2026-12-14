@@ -182,18 +182,20 @@ This thread is the single announcement channel for this transition: subscribe to
 
 ${issueLine}- 📖 The release process: [RELEASING.md](${RELEASING})
 
-<!-- Declaration template — at declaration time, prepend the block below to this post (filled in) and post it as a comment too, so subscribers are notified. Update the tracking issue's dates table as well.
+<!-- Declaration template — at declaration time, prepend the block below to this post (filled in) and post it as a comment too, so subscribers are notified. Refresh the rest of this post as well (the title and the "What happens next" list), so nothing below the declaration reads as out of date, and update the tracking issue. Do the same refresh at promote.
 
 > [!IMPORTANT]
 > ## 📣 Candidate declared — YYYY-MM-DD
 >
 > The following release-candidate set is the **candidate for v${nextMajor}**. Earliest promote date: **YYYY-MM-DD**. From now until promote, these lines are frozen except for fixes; a breaking fix re-declares the candidate here.
 >
-> | Package | Candidate |
-> | --- | --- |
-> | ... | ... |
+> | Repository | Version | Packages |
+> | --- | --- | --- |
+> | ... | ... | ... |
 >
-> **Integrators**: please validate against these versions and report results in the comments below — your confirmations gate the promote.
+> **Migrating**: see the [v${nextMajor} migration guide](https://github.com/${repo}/blob/main/MIGRATION.md#from-${major}x-to-${nextMajor}0).
+>
+> **Integrators**: please validate against these versions and let us know in the comments below how it goes, and when you're ready for v${nextMajor}. Your feedback will shape the promote date.
 
 -->`;
 }
@@ -221,6 +223,15 @@ function trackingIssueBody(threadUrl) {
 ${declaration}
 
 <details>
+<summary><strong>Migration guides</strong></summary>
+
+_Each repository in the candidate set documents v${nextMajor} in its \`MIGRATION.md\` before the candidate is declared ([docs](${RELEASING}#2-candidacy)); add one item per repository in the wave._
+
+- [ ] [\`${repo}\`](https://github.com/${repo}/blob/main/MIGRATION.md)
+
+</details>
+
+<details>
 <summary><strong>Phase checklists</strong></summary>
 
 ### Cut ([docs](${RELEASING}#1-cut))
@@ -243,7 +254,7 @@ ${announceItem}
 <details>
 <summary><strong>Ecosystem adoption checklist</strong></summary>
 
-_Integrators and their validation status against the candidate. Gates the promote._
+_Integrators and their validation status against the candidate. Informs the promote date._
 
 </details>`;
 }
